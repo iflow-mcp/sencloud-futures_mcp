@@ -311,8 +311,11 @@ async def analyze_futures(symbol: str) -> str:
         logger.error(f"分析期货数据失败: {str(e)}", exc_info=True)
         return json.dumps({"error": str(e)}, indent=2, ensure_ascii=False)
 
-if __name__ == "__main__":
+def main():
     # 记录服务器启动
     logger.info("启动期货MCP服务器...")
     # 初始化并运行服务器
-    mcp.run(transport="stdio") 
+    mcp.run(transport="stdio")
+
+if __name__ == "__main__":
+    main()
